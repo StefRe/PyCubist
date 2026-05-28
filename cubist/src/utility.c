@@ -30,7 +30,7 @@
 /*************************************************************************/
 
 #define _CRT_SECURE_NO_WARNINGS
-#include <sys/time.h>
+//#include <sys/time.h>
 
 #include "defns.h"
 #include "extern.h"
@@ -474,12 +474,22 @@ FILE *GetFile(String Extension, String RW)
 
 double ExecTime(void)
 /*      --------  */
-{
+/*{
   struct timeval TV;
   struct timezone TZ = {0, 0};
 
   gettimeofday(&TV, &TZ);
   return TV.tv_sec + TV.tv_usec / 1000000.0;
+}
+*/
+{
+    struct timespec ts;
+#if defined(_WIN32)
+    timespec_get(&ts, TIME_UTC);  // C11 function, works in MSVC 2015+
+#else
+    clock_gettime(CLOCK_REALTIME, &ts); // POSIX
+#endif
+    return ts.tv_sec + ts.tv_nsec / 1000000000.0;
 }
 
 /*************************************************************************/
