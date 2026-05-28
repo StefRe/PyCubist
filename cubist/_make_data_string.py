@@ -37,7 +37,7 @@ def _make_data_string(x, y=None, w=None):
     # if y is None for model predictions, set y as a column of NaN values,
     # # which will become ?'s later
     if y is None:
-        y = [np.nan] * x.shape[0]
+        y = ["?"] * x.shape[0]
         y = pd.Series(y)
     else:
         y = y.copy(deep=True)
